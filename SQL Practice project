@@ -1,0 +1,94 @@
+CREATE DATABASE EmployeeManagement;
+USE EmployeeManagement;
+
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    age INT,
+    gender VARCHAR(10),
+    salary DECIMAL(10,2),
+    city VARCHAR(50),
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+
+INSERT INTO Department VALUES
+(1, 'IT'),
+(2, 'HR'),
+(3, 'Finance'),
+(4, 'Marketing');
+
+INSERT INTO Employee VALUES
+(101, 'Arun', 23, 'Male', 30000, 'Chennai', 1),
+(102, 'Priya', 24, 'Female', 35000, 'Bangalore', 2),
+(103, 'Kumar', 25, 'Male', 45000, 'Chennai', 1),
+(104, 'Divya', 23, 'Female', 32000, 'Coimbatore', 3),
+(105, 'Rahul', 26, 'Male', 50000, 'Chennai', 2),
+(106, 'Sneha', 24, 'Female', 40000, 'Bangalore', 4),
+(107, 'Vijay', 27, 'Male', 55000, 'Madurai', 1),
+(108, 'Meena', 22, 'Female', 28000, 'Chennai', 3);
+
+SELECT * FROM Employee;
+
+SELECT * FROM Department;
+
+SELECT emp_name, salary
+FROM Employee;
+
+SELECT * FROM Employee
+WHERE salary > 35000;
+
+SELECT * FROM Employee
+WHERE city = 'Chennai';
+
+SELECT * FROM Employee
+ORDER BY salary DESC;
+
+SELECT COUNT(*) AS total_employees
+FROM Employee;
+
+SELECT AVG(salary) AS average_salary
+FROM Employee;
+
+SELECT MAX(salary) AS highest_salary
+FROM Employee;
+
+SELECT MIN(salary) AS lowest_salary
+FROM Employee;
+
+SELECT dept_id, COUNT(*) AS total_employees
+FROM Employee
+GROUP BY dept_id;
+
+SELECT dept_id, AVG(salary) AS average_salary
+FROM Employee
+GROUP BY dept_id;
+
+SELECT * FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee);
+
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;
+
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id;
+
+SELECT emp_name, salary,
+RANK() OVER (ORDER BY salary DESC) AS salary_rank
+FROM Employee;
+
+UPDATE Employee
+SET salary = 38000
+WHERE emp_id = 101;
+
+SELECT * FROM Employee
+WHERE salary BETWEEN 30000 AND 45000;
